@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AETHER DRIFTER: SECTOR ZERO</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05070f;
+    height: 100%;
+    overflow: hidden;
+    font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #e2e8f0;
+  }
+  #viewport {
+    width: 1280px;
+    height: 480px;
+    display: block;
+    background: #05070f;
+  }
+  #titlebar {
+    width: 1280px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 2px;
+    box-sizing: border-box;
+  }
+  #titlebar h1 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #2dd4bf;
+    font-weight: bold;
+  }
+  #titlebar span {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  #hint {
+    width: 1280px;
+    padding: 8px 2px;
+    box-sizing: border-box;
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+  }
+  #hint b { color: #fbbf24; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="titlebar">
+  <h1>AETHER DRIFTER: SECTOR ZERO</h1>
+  <span>deep-space nav &middot; rover surface &middot; scan &rarr; travel &rarr; extract &rarr; lore</span>
+</div>
+<canvas id="viewport" width="1280" height="480"></canvas>
+<div id="hint">
+  Mouse steers &middot; <b>W</b> thrust &middot; <b>SHIFT</b> boost &middot; <b>SPACE</b> scan &middot;
+  <b>E</b> land / liftoff &middot; <b>M</b> star map &middot; <b>U</b> upgrades &middot; <b>G</b> deposit ore &middot; click to scan
+</div>
+<script type="module">
+  import { SpaceExplorationGame } from './main.js';
+  const game = new SpaceExplorationGame(document.getElementById('viewport'));
+  window.__aether = game;
+  game.initGame();
+</script>
+</body>
+</html>
